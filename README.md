@@ -44,6 +44,18 @@ Servidores que aparecen en la app, en el orden en que los escribas.
 | `url` | Dirección de la API. **Opcional** para `"dev"`; obligatoria para cualquier otro. |
 | `predeterminado` | `true` en el que se usa si el asesor no elige otro (solo uno). |
 
+Ejemplo con un segundo servidor (fíjate en la coma entre los dos renglones):
+
+```json
+"ambientes": [
+  { "id": "dev", "nombre": "Desarrollo", "predeterminado": true },
+  { "id": "prod", "nombre": "Producción", "url": "https://servidor-de-fmc.mx/AicapAPI" }
+]
+```
+
+La `url` puede terminar en `/AicapAPI` o solo con el dominio (`https://servidor.mx/`): la app agrega
+`/AicapAPI/` si hace falta. Un renglón sin `url` válida (que no empiece con `https://`) se ignora.
+
 Para quitar un servidor, borra su renglón: quien lo estuviera usando pasa al predeterminado.
 
 ### `app`

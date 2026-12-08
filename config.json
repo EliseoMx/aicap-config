@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-08",
+
+  "acceso": {
+    "modo": "lista",
+    "usuariosPermitidos": [
+      "eliseo"
+    ],
+    "usuariosBloqueados": [],
+    "mensajeNoPermitido": "Tu usuario no está habilitado en esta versión. Envía una captura de esta pantalla a tu coordinador."
+  },
+
+  "ambientes": [
+    { "id": "dev", "nombre": "Desarrollo", "predeterminado": true }
+  ],
+
+  "app": {
+    "versionMinima": "0.3.6",
+    "versionActual": "0.3.6",
+    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/v0.3.6/aiCap-DEV_v0.3.6_build14.apk",
+    "notasVersion": "",
+    "mensajeActualizar": "Hay una versión nueva de aiCap. Descárgala e instálala para continuar."
+  }
+}

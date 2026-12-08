@@ -1,0 +1,63 @@
+name: Validar config.json
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar formato y campos
+        run: |
+          python3 - <<'EOF'
+          import json, re, sys
+          errores = []
+          try:
+              c = json.load(open('config.json', encoding='utf-8'))
+          except Exception as e:
+              print(f'::error::config.json no es un JSON válido: {e}')
+              sys.exit(1)
+
+          def lista_textos(v, nombre):
+              if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
+                  errores.append(f'{nombre} debe ser una lista de textos')
+
+          if not isinstance(c.get('version'), int):
+              errores.append('version debe ser un número entero')
+          a = c.get('acceso', {})
+          if a.get('modo') not in ('lista', 'todos'):
+              errores.append('acceso.modo debe ser "lista" o "todos"')
+          lista_textos(a.get('usuariosPermitidos', []), 'acceso.usuariosPermitidos')
+          lista_textos(a.get('usuariosBloqueados', []), 'acceso.usuariosBloqueados')
+
+          amb = c.get('ambientes')
+          if not isinstance(amb, list) or not amb:
+              errores.append('ambientes debe tener al menos un servidor')
+          else:
+              ids = [x.get('id') for x in amb]
+              if len(set(ids)) != len(ids):
+                  errores.append('hay ids repetidos en ambientes')
+              for x in amb:
+                  if not x.get('id') or not x.get('nombre'):
+                      errores.append(f'cada ambiente necesita id y nombre: {x}')
+                  if x.get('id') != 'dev' and not str(x.get('url', '')).startswith('https://'):
+                      errores.append(f'el ambiente "{x.get("id")}" necesita una url que empiece con https://')
+              if sum(1 for x in amb if x.get('predeterminado')) > 1:
+                  errores.append('solo un ambiente puede ser predeterminado')
+
+          app = c.get('app', {})
+          ver = re.compile(r'^\d+\.\d+\.\d+$')
+          for campo in ('versionMinima', 'versionActual'):
+              if not ver.match(str(app.get(campo, ''))):
+                  errores.append(f'app.{campo} debe verse como 0.3.6')
+          if app.get('urlDescarga') and not str(app['urlDescarga']).startswith('https://'):
+              errores.append('app.urlDescarga debe empezar con https://')
+
+          for e in errores:
+              print(f'::error::{e}')
+          if errores:
+              sys.exit(1)
+          print('config.json está bien ✅')
+          EOF

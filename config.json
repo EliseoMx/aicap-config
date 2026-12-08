@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "actualizado": "2026-12-08",
 
   "acceso": {
@@ -17,9 +17,9 @@
 
   "app": {
     "versionMinima": "0.3.6",
-    "versionActual": "0.3.7",
-    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/v0.3.7/aiCap-DEV_v0.3.7_build15.apk",
-    "notasVersion": "Usuarios, servidores y aviso de versión nueva se controlan desde GitHub.",
+    "versionActual": "0.3.8",
+    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/v0.3.8/aiCap-DEV_v0.3.8_build16.apk",
+    "notasVersion": "Mapa con botón Calles / Satélite y dos imágenes de la parcela (calles y satélite).",
     "mensajeActualizar": "Hay una versión nueva de aiCap. Descárgala e instálala para continuar."
   }
 }

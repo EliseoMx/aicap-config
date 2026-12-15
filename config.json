@@ -1,7 +1,6 @@
 {
-  "version": 4,
-  "actualizado": "2026-12-08",
-
+  "version": 5,
+  "actualizado": "2026-12-15",
   "acceso": {
     "modo": "lista",
     "usuariosPermitidos": [
@@ -10,16 +9,18 @@
     "usuariosBloqueados": [],
     "mensajeNoPermitido": "Tu usuario no está habilitado en esta versión. Envía una captura de esta pantalla a tu coordinador."
   },
-
   "ambientes": [
-    { "id": "dev", "nombre": "Desarrollo", "predeterminado": true }
+    {
+      "id": "dev",
+      "nombre": "Desarrollo",
+      "predeterminado": true
+    }
   ],
-
   "app": {
     "versionMinima": "0.3.6",
-    "versionActual": "0.3.9",
-    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/v0.3.9/aiCap-DEV_v0.3.9_build17.apk",
-    "notasVersion": "Si la actualización es obligatoria y no hay internet, puedes seguir capturando. Incluye el mapa con Calles / Satélite.",
+    "versionActual": "0.3.10",
+    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/v0.3.10/aiCap-DEV_v0.3.10_build18.apk",
+    "notasVersion": "Logo nuevo, la dirección del servidor queda oculta (se ve con el PIN del celular) y el mapa de georreferencia se puede abrir en pantalla completa.",
     "mensajeActualizar": "Hay una versión nueva de aiCap. Descárgala e instálala para continuar."
   }
 }

@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "actualizado": "2026-12-15",
+  "version": 6,
+  "actualizado": "2026-12-17",
   "acceso": {
     "modo": "lista",
     "usuariosPermitidos": [
@@ -18,9 +18,9 @@
   ],
   "app": {
     "versionMinima": "0.3.6",
-    "versionActual": "0.3.10",
-    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/v0.3.10/aiCap-DEV_v0.3.10_build18.apk",
-    "notasVersion": "Logo nuevo, la dirección del servidor queda oculta (se ve con el PIN del celular) y el mapa de georreferencia se puede abrir en pantalla completa.",
+    "versionActual": "0.3.11",
+    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/v0.3.11/aiCap-DEV_v0.3.11_build19.apk",
+    "notasVersion": "Si el servidor no responde, puedes volver a iniciar sesión con tu último usuario y contraseña. Actualiza sin cerrar sesión ni desinstalar.",
     "mensajeActualizar": "Hay una versión nueva de aiCap. Descárgala e instálala para continuar."
   }
 }

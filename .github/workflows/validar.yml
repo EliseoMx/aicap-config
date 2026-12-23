@@ -1,4 +1,4 @@
-name: Validar config.json
+name: Validar configuración
 
 on:
   push:
@@ -7,17 +7,25 @@ on:
 jobs:
   validar:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        archivo: [config.json, config-prod.json]
+    env:
+      ARCHIVO: ${{ matrix.archivo }}
     steps:
       - uses: actions/checkout@v4
       - name: Revisar formato y campos
         run: |
           python3 - <<'EOF'
-          import json, re, sys
+          import json, os, re, sys
+          archivo = os.environ['ARCHIVO']
+          es_dev = archivo == 'config.json'
           errores = []
           try:
-              c = json.load(open('config.json', encoding='utf-8'))
+              c = json.load(open(archivo, encoding='utf-8'))
           except Exception as e:
-              print(f'::error::config.json no es un JSON válido: {e}')
+              print(f'::error::{archivo} no es un JSON válido: {e}')
               sys.exit(1)
 
           def lista_textos(v, nombre):
@@ -31,9 +39,26 @@ jobs:
               errores.append('acceso.modo debe ser "lista" o "todos"')
           lista_textos(a.get('usuariosPermitidos', []), 'acceso.usuariosPermitidos')
           lista_textos(a.get('usuariosBloqueados', []), 'acceso.usuariosBloqueados')
+          ids_amb = [x.get('id') for x in c.get('ambientes') or [] if isinstance(x, dict)]
+          reglas = a.get('porServidor', [])
+          if not isinstance(reglas, list) or not all(isinstance(x, dict) for x in reglas):
+              errores.append('acceso.porServidor debe ser una lista de reglas { ... }')
+              reglas = []
+          for x in reglas:
+              s = str(x.get('servidor', ''))
+              if s not in ids_amb and not s.startswith('https://'):
+                  errores.append(f'porServidor: "{s}" debe ser una dirección https:// o el id de un ambiente')
+              if x.get('modo', 'todos') not in ('lista', 'todos'):
+                  errores.append(f'porServidor "{s}": modo debe ser "lista" o "todos"')
+              lista_textos(x.get('usuariosPermitidos', []), f'porServidor "{s}": usuariosPermitidos')
+              lista_textos(x.get('usuariosBloqueados', []), f'porServidor "{s}": usuariosBloqueados')
+          if c.get('registroAccesos') and not str(c['registroAccesos']).startswith('https://'):
+              errores.append('registroAccesos debe empezar con https:// o quedar vacío')
 
           amb = c.get('ambientes')
-          if not isinstance(amb, list) or not amb:
+          if not es_dev:
+              pass  # la app productiva no trae servidores
+          elif not isinstance(amb, list) or not amb:
               errores.append('ambientes debe tener al menos un servidor')
           else:
               ids = [x.get('id') for x in amb]
@@ -59,5 +84,5 @@ jobs:
               print(f'::error::{e}')
           if errores:
               sys.exit(1)
-          print('config.json está bien ✅')
+          print(f'{archivo} está bien ✅')
           EOF

@@ -6,9 +6,18 @@ servidores se puede conectar y cuál es la versión más nueva.
 > Este repositorio es **público**: cualquiera puede leerlo, pero **solo el dueño puede editarlo**.
 > Nunca pongas aquí contraseñas, tokens ni datos de solicitantes.
 
+## Un archivo para cada app
+
+| Archivo | App |
+|---|---|
+| [`config.json`](config.json) | **aiCap DEV** (franja naranja) |
+| [`config-prod.json`](config-prod.json) | **aiCap** (productiva) |
+
+Son independientes: bloquear a alguien en uno no lo bloquea en el otro.
+
 ## Cómo hacer un cambio
 
-1. Abre [`config.json`](config.json) y toca el lápiz ✏️ (Edit).
+1. Abre el archivo de la app que quieres cambiar y toca el lápiz ✏️ (Edit).
 2. Haz el cambio.
 3. **Sube `version` en 1** (por ejemplo de `3` a `4`) y cambia `actualizado` a la fecha de hoy.
 4. Toca **Commit changes**.
@@ -26,14 +35,51 @@ iniciar sesión.
 |---|---|
 | `modo` | `"lista"`: solo entran los de `usuariosPermitidos`. `"todos"`: entra cualquiera menos los bloqueados. |
 | `usuariosPermitidos` | Usuarios que pueden entrar (como los escriben en la app). |
-| `usuariosBloqueados` | Usuarios que **nunca** pueden entrar. Si alguien está en las dos listas, gana bloqueados. |
+| `usuariosBloqueados` | Usuarios que **nunca** pueden entrar, en ningún servidor. Si alguien está en las dos listas, gana bloqueados. |
+| `porServidor` | Reglas para un servidor en particular (abajo). |
 | `mensajeNoPermitido` | Lo que ve quien no puede entrar (la app muestra además su usuario). |
 
 No importan mayúsculas ni espacios: `Juan.Perez` y `juan.perez` son el mismo. Si un usuario ya tenía
 la sesión abierta y lo bloqueas o lo quitas, la app le cierra la sesión la próxima vez que revise
 (lo que tenía capturado se queda guardado en su celular).
 
+#### Permitir o bloquear por servidor
+
+El mismo usuario puede existir en varios servidores. En `porServidor` hay un bloque por servidor, con
+sus propios usuarios:
+
+```json
+"porServidor": [
+  {
+    "servidor": "https://caja-uno.mx",
+    "modo": "todos",
+    "usuariosPermitidos": [],
+    "usuariosBloqueados": ["juan"]
+  },
+  {
+    "servidor": "https://caja-dos.mx",
+    "modo": "lista",
+    "usuariosPermitidos": ["juan", "maria"],
+    "usuariosBloqueados": []
+  }
+]
+```
+
+Aquí `juan` no entra a caja-uno, pero sí a caja-dos; y a caja-dos solo entran `juan` y `maria`.
+
+- Un servidor con bloque propio usa **sus** reglas; los demás usan las generales.
+- El `usuariosBloqueados` general gana siempre.
+- `servidor` es la dirección (da igual si termina en `/AicapAPI`) o `"dev"` para Desarrollo.
+- Ojo: las direcciones que escribas aquí quedan **a la vista**, porque este repositorio es público.
+
+### `registroAccesos`
+
+Dirección del servicio que anota quién entra y en qué servidor. Vacío (`""`) = apagado. Los registros
+se guardan aparte, en el repositorio **privado** `aicap-accesos`.
+
 ### `ambientes`
+
+Solo en `config.json` (DEV). La app productiva no trae servidores: cada quien agrega el suyo.
 
 Servidores que aparecen en la app, en el orden en que los escribas.
 

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-23",
+  "acceso": {
+    "modo": "todos",
+    "usuariosPermitidos": [],
+    "usuariosBloqueados": [],
+    "porServidor": [],
+    "mensajeNoPermitido": "Tu usuario no está habilitado en esta versión. Envía una captura de esta pantalla a tu coordinador."
+  },
+  "registroAccesos": "",
+  "app": {
+    "versionMinima": "0.0.0",
+    "versionActual": "0.0.0",
+    "urlDescarga": "",
+    "notasVersion": "",
+    "mensajeActualizar": "Hay una versión nueva de aiCap. Descárgala e instálala para continuar."
+  }
+}

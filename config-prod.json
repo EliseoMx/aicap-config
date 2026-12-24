@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "actualizado": "2026-12-23",
   "acceso": {
     "modo": "todos",
@@ -14,6 +14,7 @@
     "versionActual": "0.0.0",
     "urlDescarga": "",
     "notasVersion": "",
+    "historial": [],
     "mensajeActualizar": "Hay una versión nueva de aiCap. Descárgala e instálala para continuar."
   }
 }

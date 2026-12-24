@@ -111,8 +111,21 @@ Para quitar un servidor, borra su renglón: quien lo estuviera usando pasa al pr
 | `versionMinima` | Quien tenga una versión **menor** no puede usar la app hasta actualizar. |
 | `versionActual` | Quien tenga una versión menor ve el aviso "Hay una versión nueva" (puede posponerlo). |
 | `urlDescarga` | Liga directa al APK (un Release de `aicap-descargas`). |
-| `notasVersion` | Qué trae la versión nueva (opcional). |
+| `notasVersion` | Qué trae la versión nueva (opcional). Es lo único que ven quienes tienen la 0.4.1 o una anterior. |
+| `historial` | Qué trajo cada versión (abajo). |
 | `mensajeActualizar` | Texto del aviso. |
+
+#### `historial`
+
+Si alguien se salta versiones, la app le muestra lo que trajo **cada una** de las que le faltan. Al
+publicar una versión, agrega su renglón **arriba** y no borres los anteriores:
+
+```json
+"historial": [
+  { "version": "0.4.1", "notas": "Patrimonio opcional según el crédito." },
+  { "version": "0.3.11", "notas": "Entrar cuando el servidor no responde." }
+]
+```
 
 ## Reglas para no romper el archivo
 

@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "actualizado": "2026-12-23",
   "acceso": {
     "modo": "todos",
@@ -21,6 +21,14 @@
     "versionActual": "0.4.1",
     "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/v0.4.1/aiCap-DEV_v0.4.1_build21.apk",
     "notasVersion": "Patrimonio y evaluación financiera son opcionales según el tipo de crédito, y puedes agregar tus propios servidores. Actualiza sin cerrar sesión ni desinstalar.",
+    "historial": [
+      { "version": "0.4.1", "notas": "Patrimonio y evaluación financiera son opcionales según el tipo de crédito, y puedes agregar tus propios servidores." },
+      { "version": "0.3.11", "notas": "Si el servidor no responde, puedes volver a iniciar sesión con tu último usuario y contraseña." },
+      { "version": "0.3.10", "notas": "Logo nuevo, dirección del servidor oculta (se ve con el PIN del celular) y mapa en pantalla completa." },
+      { "version": "0.3.9", "notas": "Si la actualización es obligatoria y no hay internet, puedes seguir capturando; se envía al actualizar." },
+      { "version": "0.3.8", "notas": "Mapa con botón Calles / Satélite e imágenes de la parcela en el envío." },
+      { "version": "0.3.7", "notas": "Aviso cuando hay una versión nueva." }
+    ],
     "mensajeActualizar": "Hay una versión nueva de aiCap. Descárgala e instálala para continuar."
   }
 }

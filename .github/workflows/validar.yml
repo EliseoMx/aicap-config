@@ -77,6 +77,15 @@ jobs:
           for campo in ('versionMinima', 'versionActual'):
               if not ver.match(str(app.get(campo, ''))):
                   errores.append(f'app.{campo} debe verse como 0.3.6')
+          hist = app.get('historial', [])
+          if not isinstance(hist, list) or not all(isinstance(x, dict) for x in hist):
+              errores.append('app.historial debe ser una lista de { "version", "notas" }')
+              hist = []
+          for x in hist:
+              if not ver.match(str(x.get('version', ''))) or not isinstance(x.get('notas'), str) or not x['notas'].strip():
+                  errores.append(f'app.historial: cada renglón necesita version (como 0.3.6) y notas: {x}')
+          if len({str(x.get('version')) for x in hist}) != len(hist):
+              errores.append('app.historial: hay versiones repetidas')
           if app.get('urlDescarga') and not str(app['urlDescarga']).startswith('https://'):
               errores.append('app.urlDescarga debe empezar con https://')
 

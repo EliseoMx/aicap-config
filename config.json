@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "actualizado": "2026-12-23",
   "acceso": {
     "modo": "todos",
@@ -18,10 +18,11 @@
   "registroAccesos": "https://script.google.com/macros/s/AKfycbzGDw0NLvq7X5iqLHeQ0gHHqK8fgTcqVbm9FKhgboToz_cAHgfOjdG3BFBJRk2H_Tmt/exec",
   "app": {
     "versionMinima": "0.3.6",
-    "versionActual": "0.4.1",
-    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/v0.4.1/aiCap-DEV_v0.4.1_build21.apk",
-    "notasVersion": "Patrimonio y evaluación financiera son opcionales según el tipo de crédito, y puedes agregar tus propios servidores. Actualiza sin cerrar sesión ni desinstalar.",
+    "versionActual": "0.4.2",
+    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/v0.4.2/aiCap-DEV_v0.4.2_build22.apk",
+    "notasVersion": "El aviso de actualización muestra lo que trae cada versión que te saltaste. Actualiza sin cerrar sesión ni desinstalar.",
     "historial": [
+      { "version": "0.4.2", "notas": "El aviso de actualización muestra lo que trae cada versión que te saltaste." },
       { "version": "0.4.1", "notas": "Patrimonio y evaluación financiera son opcionales según el tipo de crédito, y puedes agregar tus propios servidores." },
       { "version": "0.3.11", "notas": "Si el servidor no responde, puedes volver a iniciar sesión con tu último usuario y contraseña." },
       { "version": "0.3.10", "notas": "Logo nuevo, dirección del servidor oculta (se ve con el PIN del celular) y mapa en pantalla completa." },

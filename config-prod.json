@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "actualizado": "2026-12-23",
   "acceso": {
     "modo": "todos",
@@ -8,7 +8,7 @@
     "porServidor": [],
     "mensajeNoPermitido": "Tu usuario no está habilitado en esta versión. Envía una captura de esta pantalla a tu coordinador."
   },
-  "registroAccesos": "",
+  "registroAccesos": "https://script.google.com/macros/s/AKfycbzGDw0NLvq7X5iqLHeQ0gHHqK8fgTcqVbm9FKhgboToz_cAHgfOjdG3BFBJRk2H_Tmt/exec",
   "app": {
     "versionMinima": "0.0.0",
     "versionActual": "0.0.0",

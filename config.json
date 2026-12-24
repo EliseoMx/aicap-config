@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "actualizado": "2026-12-23",
   "acceso": {
     "modo": "todos",
@@ -15,7 +15,7 @@
       "predeterminado": true
     }
   ],
-  "registroAccesos": "",
+  "registroAccesos": "https://script.google.com/macros/s/AKfycbzGDw0NLvq7X5iqLHeQ0gHHqK8fgTcqVbm9FKhgboToz_cAHgfOjdG3BFBJRk2H_Tmt/exec",
   "app": {
     "versionMinima": "0.3.6",
     "versionActual": "0.3.11",

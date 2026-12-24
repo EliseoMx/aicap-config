@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "actualizado": "2026-12-23",
   "acceso": {
     "modo": "todos",
@@ -11,10 +11,12 @@
   "registroAccesos": "https://script.google.com/macros/s/AKfycbzGDw0NLvq7X5iqLHeQ0gHHqK8fgTcqVbm9FKhgboToz_cAHgfOjdG3BFBJRk2H_Tmt/exec",
   "app": {
     "versionMinima": "0.0.0",
-    "versionActual": "0.0.0",
-    "urlDescarga": "",
-    "notasVersion": "",
-    "historial": [],
+    "versionActual": "0.4.2",
+    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/prod-v0.4.2/aiCap_v0.4.2_build2.apk",
+    "notasVersion": "Primera versión de aiCap para uso real.",
+    "historial": [
+      { "version": "0.4.2", "notas": "Primera versión de aiCap para uso real." }
+    ],
     "mensajeActualizar": "Hay una versión nueva de aiCap. Descárgala e instálala para continuar."
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "actualizado": "2026-12-23",
   "acceso": {
     "modo": "todos",
@@ -18,9 +18,9 @@
   "registroAccesos": "https://script.google.com/macros/s/AKfycbzGDw0NLvq7X5iqLHeQ0gHHqK8fgTcqVbm9FKhgboToz_cAHgfOjdG3BFBJRk2H_Tmt/exec",
   "app": {
     "versionMinima": "0.3.6",
-    "versionActual": "0.3.11",
-    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/v0.3.11/aiCap-DEV_v0.3.11_build19.apk",
-    "notasVersion": "Si el servidor no responde, puedes volver a iniciar sesión con tu último usuario y contraseña. Actualiza sin cerrar sesión ni desinstalar.",
+    "versionActual": "0.4.1",
+    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/v0.4.1/aiCap-DEV_v0.4.1_build21.apk",
+    "notasVersion": "Patrimonio y evaluación financiera son opcionales según el tipo de crédito, y puedes agregar tus propios servidores. Actualiza sin cerrar sesión ni desinstalar.",
     "mensajeActualizar": "Hay una versión nueva de aiCap. Descárgala e instálala para continuar."
   }
 }

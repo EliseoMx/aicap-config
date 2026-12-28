@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "actualizado": "2026-12-28",
   "conexiones": "ambos",
   "acceso": {
@@ -12,10 +12,11 @@
   "registroAccesos": "https://script.google.com/macros/s/AKfycbzGDw0NLvq7X5iqLHeQ0gHHqK8fgTcqVbm9FKhgboToz_cAHgfOjdG3BFBJRk2H_Tmt/exec",
   "app": {
     "versionMinima": "0.0.0",
-    "versionActual": "0.5.0",
-    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/prod-v0.5.0/aiCap_v0.5.0_build3.apk",
-    "notasVersion": "Se puede usar un servidor con http (con aviso de seguridad). Documentos y patrimonio son opcionales en todos los créditos, y la evaluación cualitativa en comercial. Actualiza sin cerrar sesión ni desinstalar.",
+    "versionActual": "0.6.0",
+    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/prod-v0.6.0/aiCap_v0.6.0_build4.apk",
+    "notasVersion": "Las solicitudes canceladas se quitan de la lista, y Datos del proyecto muestra los campos y opciones de cada servidor. Para agregar un servidor basta su dirección o IP. Actualiza sin cerrar sesión ni desinstalar.",
     "historial": [
+      { "version": "0.6.0", "notas": "Las solicitudes canceladas se quitan de la lista, y Datos del proyecto muestra los campos y opciones de cada servidor. Para agregar un servidor basta su dirección o IP." },
       { "version": "0.5.0", "notas": "Se puede usar un servidor con http (con aviso de seguridad). Documentos y patrimonio son opcionales en todos los créditos, y la evaluación cualitativa en comercial." },
       { "version": "0.4.2", "notas": "Primera versión de aiCap para uso real." }
     ],

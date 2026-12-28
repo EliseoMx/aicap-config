@@ -36,6 +36,9 @@ jobs:
               errores.append('version debe ser un número entero')
           if c.get('conexiones', 'ambos') not in ('ambos', 'solo_https'):
               errores.append('conexiones debe ser "ambos" o "solo_https"')
+          puertos = c.get('puertos', [])
+          if not isinstance(puertos, list) or len(puertos) > 10 or not all(type(p) is int and 0 < p < 65536 for p in puertos):
+              errores.append('puertos debe ser una lista de hasta 10 números entre 1 y 65535, por ejemplo [8080, 8443]')
           inicios = ('https://',) if c.get('conexiones') == 'solo_https' else ('https://', 'http://')
           a = c.get('acceso', {})
           if a.get('modo') not in ('lista', 'todos'):

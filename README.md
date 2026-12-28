@@ -47,6 +47,18 @@ Qué direcciones de servidor acepta la app.
   servidor no tiene `https`.
 - Funciona a partir de la versión siguiente a la **0.4.2**. La 0.4.2 y las anteriores solo aceptan `https`.
 
+### `puertos` (opcional)
+
+Si alguien agrega un servidor **sin escribir el puerto** y no contesta en el normal, la app lo busca en estos.
+
+```json
+"puertos": [8080, 8443, 9090]
+```
+
+- Si el campo falta, busca en 8080, 8443, 8081, 8000 y 5000. Con `[]` no busca en ninguno.
+- Máximo 10 puertos. Si la persona escribió el puerto, solo se usa ese.
+- Funciona desde la versión **0.6.0**.
+
 ### `acceso`
 
 | Campo | Qué hace |

@@ -1,6 +1,7 @@
 {
-  "version": 11,
-  "actualizado": "2026-12-23",
+  "version": 12,
+  "actualizado": "2026-12-28",
+  "conexiones": "ambos",
   "acceso": {
     "modo": "todos",
     "usuariosPermitidos": [],

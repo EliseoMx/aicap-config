@@ -34,6 +34,9 @@ jobs:
 
           if not isinstance(c.get('version'), int):
               errores.append('version debe ser un número entero')
+          if c.get('conexiones', 'ambos') not in ('ambos', 'solo_https'):
+              errores.append('conexiones debe ser "ambos" o "solo_https"')
+          inicios = ('https://',) if c.get('conexiones') == 'solo_https' else ('https://', 'http://')
           a = c.get('acceso', {})
           if a.get('modo') not in ('lista', 'todos'):
               errores.append('acceso.modo debe ser "lista" o "todos"')
@@ -46,8 +49,8 @@ jobs:
               reglas = []
           for x in reglas:
               s = str(x.get('servidor', ''))
-              if s not in ids_amb and not s.startswith('https://'):
-                  errores.append(f'porServidor: "{s}" debe ser una dirección https:// o el id de un ambiente')
+              if s not in ids_amb and not s.startswith(('https://', 'http://')):
+                  errores.append(f'porServidor: "{s}" debe ser una dirección (https:// o http://) o el id de un ambiente')
               if x.get('modo', 'todos') not in ('lista', 'todos'):
                   errores.append(f'porServidor "{s}": modo debe ser "lista" o "todos"')
               lista_textos(x.get('usuariosPermitidos', []), f'porServidor "{s}": usuariosPermitidos')
@@ -67,8 +70,8 @@ jobs:
               for x in amb:
                   if not x.get('id') or not x.get('nombre'):
                       errores.append(f'cada ambiente necesita id y nombre: {x}')
-                  if x.get('id') != 'dev' and not str(x.get('url', '')).startswith('https://'):
-                      errores.append(f'el ambiente "{x.get("id")}" necesita una url que empiece con https://')
+                  if x.get('id') != 'dev' and not str(x.get('url', '')).startswith(inicios):
+                      errores.append(f'el ambiente "{x.get("id")}" necesita una url que empiece con {" o ".join(inicios)}')
               if sum(1 for x in amb if x.get('predeterminado')) > 1:
                   errores.append('solo un ambiente puede ser predeterminado')
 

@@ -29,6 +29,24 @@ iniciar sesión.
 
 ## Qué significa cada parte
 
+### `conexiones`
+
+Qué direcciones de servidor acepta la app.
+
+| Valor | Qué hace |
+|---|---|
+| `"ambos"` | Acepta `https://` y `http://`. Con `http`, la app avisa que la conexión no es segura. |
+| `"solo_https"` | Solo acepta `https://`. Los servidores `http` ya guardados se ven en gris y no se pueden usar; si alguien tenía la sesión abierta en uno, se le cierra (lo capturado se queda en su celular). |
+
+```json
+"conexiones": "solo_https"
+```
+
+- Si el campo falta, vale `"ambos"`.
+- Con `http` la contraseña y los datos de los solicitantes viajan **sin cifrar**: úsalo solo si ese
+  servidor no tiene `https`.
+- Funciona a partir de la versión siguiente a la **0.4.2**. La 0.4.2 y las anteriores solo aceptan `https`.
+
 ### `acceso`
 
 | Campo | Qué hace |
@@ -69,7 +87,7 @@ Aquí `juan` no entra a caja-uno, pero sí a caja-dos; y a caja-dos solo entran 
 
 - Un servidor con bloque propio usa **sus** reglas; los demás usan las generales.
 - El `usuariosBloqueados` general gana siempre.
-- `servidor` es la dirección (da igual si termina en `/AicapAPI`) o `"dev"` para Desarrollo.
+- `servidor` es la dirección (da igual si termina en `/AicapAPI` o si es `http` o `https`) o `"dev"` para Desarrollo.
 - Ojo: las direcciones que escribas aquí quedan **a la vista**, porque este repositorio es público.
 
 ### `registroAccesos`
@@ -100,7 +118,8 @@ Ejemplo con un segundo servidor (fíjate en la coma entre los dos renglones):
 ```
 
 La `url` puede terminar en `/AicapAPI` o solo con el dominio (`https://servidor.mx/`): la app agrega
-`/AicapAPI/` si hace falta. Un renglón sin `url` válida (que no empiece con `https://`) se ignora.
+`/AicapAPI/` si hace falta. Un renglón sin `url` válida se ignora, y uno con
+`http://` también si `conexiones` es `"solo_https"`.
 
 Para quitar un servidor, borra su renglón: quien lo estuviera usando pasa al predeterminado.
 

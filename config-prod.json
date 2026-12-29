@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "actualizado": "2026-12-28",
   "conexiones": "ambos",
   "acceso": {
@@ -12,10 +12,11 @@
   "registroAccesos": "https://script.google.com/macros/s/AKfycbzGDw0NLvq7X5iqLHeQ0gHHqK8fgTcqVbm9FKhgboToz_cAHgfOjdG3BFBJRk2H_Tmt/exec",
   "app": {
     "versionMinima": "0.0.0",
-    "versionActual": "0.6.0",
-    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/prod-v0.6.0/aiCap_v0.6.0_build4.apk",
-    "notasVersion": "Las solicitudes canceladas se quitan de la lista, y Datos del proyecto muestra los campos y opciones de cada servidor. Para agregar un servidor basta su dirección o IP. Actualiza sin cerrar sesión ni desinstalar.",
+    "versionActual": "0.7.0",
+    "urlDescarga": "https://github.com/EliseoMx/aicap-descargas/releases/download/prod-v0.7.0/aiCap_v0.7.0_build5.apk",
+    "notasVersion": "La pestaña Por enviar muestra lo que no ha llegado a la oficina, por qué y qué hacer, con un botón para validar si ya lo recibió. Enviadas muestra los últimos 10 días; las anteriores salen al buscarlas. Actualiza sin cerrar sesión ni desinstalar.",
     "historial": [
+      { "version": "0.7.0", "notas": "La pestaña Por enviar muestra lo que no ha llegado a la oficina, por qué y qué hacer, con un botón para validar si ya lo recibió. Enviadas muestra los últimos 10 días; las anteriores salen al buscarlas." },
       { "version": "0.6.0", "notas": "Las solicitudes canceladas se quitan de la lista, y Datos del proyecto muestra los campos y opciones de cada servidor. Para agregar un servidor basta su dirección o IP." },
       { "version": "0.5.0", "notas": "Se puede usar un servidor con http (con aviso de seguridad). Documentos y patrimonio son opcionales en todos los créditos, y la evaluación cualitativa en comercial." },
       { "version": "0.4.2", "notas": "Primera versión de aiCap para uso real." }

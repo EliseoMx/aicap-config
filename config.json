@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "actualizado": "2026-12-28",
   "conexiones": "ambos",
   "acceso": {
@@ -17,9 +17,9 @@
     }
   ],
   "pruebas": {
-    "activo": false,
+    "activo": true,
     "usuario": "demo",
-    "clave": ""
+    "clave": "demo2026"
   },
   "registroAccesos": "https://script.google.com/macros/s/AKfycbzGDw0NLvq7X5iqLHeQ0gHHqK8fgTcqVbm9FKhgboToz_cAHgfOjdG3BFBJRk2H_Tmt/exec",
   "app": {

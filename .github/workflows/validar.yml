@@ -58,6 +58,11 @@ jobs:
                   errores.append(f'porServidor "{s}": modo debe ser "lista" o "todos"')
               lista_textos(x.get('usuariosPermitidos', []), f'porServidor "{s}": usuariosPermitidos')
               lista_textos(x.get('usuariosBloqueados', []), f'porServidor "{s}": usuariosBloqueados')
+          pr = c.get('pruebas', {})
+          if not isinstance(pr, dict) or type(pr.get('activo', False)) is not bool:
+              errores.append('pruebas debe verse como { "activo": true, "usuario": "demo", "clave": "..." }')
+          elif pr.get('activo') and not all(isinstance(pr.get(k), str) and pr[k].strip() for k in ('usuario', 'clave')):
+              errores.append('pruebas está activo: le falta el usuario o la clave (entre comillas)')
           if c.get('registroAccesos') and not str(c['registroAccesos']).startswith('https://'):
               errores.append('registroAccesos debe empezar con https:// o quedar vacío')
 

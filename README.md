@@ -4,7 +4,8 @@ Configuración que la app **aiCap** revisa cada vez que tiene internet: quién p
 servidores se puede conectar y cuál es la versión más nueva.
 
 > Este repositorio es **público**: cualquiera puede leerlo, pero **solo el dueño puede editarlo**.
-> Nunca pongas aquí contraseñas, tokens ni datos de solicitantes.
+> Nunca pongas aquí contraseñas, tokens ni datos de solicitantes. La única excepción es la clave de
+> [`pruebas`](#pruebas), que solo abre ejemplos inventados.
 
 ## Un archivo para cada app
 
@@ -101,6 +102,26 @@ Aquí `juan` no entra a caja-uno, pero sí a caja-dos; y a caja-dos solo entran 
 - El `usuariosBloqueados` general gana siempre.
 - `servidor` es la dirección (da igual si termina en `/AicapAPI` o si es `http` o `https`) o `"dev"` para Desarrollo.
 - Ojo: las direcciones que escribas aquí quedan **a la vista**, porque este repositorio es público.
+
+### `pruebas`
+
+Usuario y contraseña que abren la app en **modo de prueba**: ejemplos inventados, sin servidor y sin
+que nada salga del celular. Funciona desde la versión 0.8.0.
+
+```json
+"pruebas": { "activo": true, "usuario": "demo", "clave": "la-que-quieras" }
+```
+
+| Campo | Qué hace |
+|---|---|
+| `activo` | `true` = encendido. `false` = apagado, y a quien estuviera dentro se le cierra la sesión. |
+| `usuario` | Con qué usuario se entra. No importan mayúsculas ni espacios al principio o al final. |
+| `clave` | La contraseña, tal cual (aquí sí importan mayúsculas). |
+
+- La clave queda **a la vista** de cualquiera: no uses una que tengas en otro lado.
+- Elige un usuario que no exista en tus servidores, para no confundirlo con uno real.
+- La primera vez el celular necesita internet, para leer este archivo. Después también abre sin internet.
+- No pasa por `acceso` (listas y bloqueos) ni se anota en `registroAccesos`.
 
 ### `registroAccesos`
 

@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "actualizado": "2026-12-28",
   "conexiones": "ambos",
   "acceso": {
@@ -8,6 +8,11 @@
     "usuariosBloqueados": [],
     "porServidor": [],
     "mensajeNoPermitido": "Tu usuario no está habilitado en esta versión. Envía una captura de esta pantalla a tu coordinador."
+  },
+  "pruebas": {
+    "activo": false,
+    "usuario": "demo",
+    "clave": ""
   },
   "registroAccesos": "https://script.google.com/macros/s/AKfycbzGDw0NLvq7X5iqLHeQ0gHHqK8fgTcqVbm9FKhgboToz_cAHgfOjdG3BFBJRk2H_Tmt/exec",
   "app": {
